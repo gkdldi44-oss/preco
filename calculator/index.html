@@ -13,8 +13,8 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/preco/assets/main-DOCeWR0M.js"></script>
-    <link rel="stylesheet" crossorigin href="/preco/assets/style-CXYSveaX.css">
+    <script type="module" crossorigin src="/preco/assets/main-CaAy6Stm.js"></script>
+    <link rel="stylesheet" crossorigin href="/preco/assets/style-CsS_hNmr.css">
   </head>
   <body class="page-calculator">
     <div id="site-header"></div>
@@ -40,7 +40,7 @@
               </tr>
               <tr>
                 <td>연수익률(단위:%)</td>
-                <td><input type="text" maxlength="10" id="return_rate" placeholder="4" class="formcontrol" inputmode="decimal" /></td>
+                <td><input type="text" maxlength="10" id="return_rate" placeholder="10" class="formcontrol" inputmode="decimal" /></td>
               </tr>
             </table>
           </div>
@@ -51,8 +51,7 @@
             <p><span>· 소득공제 50% 한도 계산합니다.</span></p>
             <p><span>· 누진세율구간을 정확히 적용한 절세액을 계산합니다.</span></p>
             <p><span>· 환급액과 배당수령금액을 한번에 계산 가능합니다.</span></p>
-            <p><span>· 기간에 따른 총수익을 제공합니다.</span></p>
-            <p><span>· 계산 내역 그대로 출력합니다.</span></p>
+            <p><span>· 기간에 따른 총 수익을 제공합니다.</span></p>
           </div>
 
           <div class="result-wrap" id="result-wrap" hidden>
@@ -125,7 +124,7 @@
                   <td></td>
                   <td>금액</td>
                   <td>기간(개월수)</td>
-                  <td>총수익</td>
+                  <td>총 수익</td>
                 </tr>
                 <tr>
                   <td>월 배당수익</td>
@@ -150,7 +149,7 @@
 
             <div class="step-content-title">
               <div class="step-content-title-dot"></div>
-              <p><span>총수익(3년간)</span></p>
+              <p><span>총 수익(1년간)</span></p>
             </div>
             <div class="m-table-wrap">
               <table class="employee-table third-table">
@@ -162,11 +161,11 @@
                 <tr>
                   <td>2</td>
                   <td>이자수익</td>
-                  <td class="final_revenue navy_result">0</td>
+                  <td class="year_revenue navy_result">0</td>
                 </tr>
                 <tr>
-                  <td colspan="2">3년간 총수익</td>
-                  <td class="three_year_revenue navy_result">0</td>
+                  <td colspan="2">1년간 총 수익</td>
+                  <td class="one_year_revenue navy_result">0</td>
                 </tr>
                 <tr>
                   <td colspan="2">원금대비 수익률</td>
@@ -185,15 +184,11 @@
                   <td></td>
                   <td></td>
                   <td>1차년도</td>
-                  <td>2차년도</td>
-                  <td>3차년도</td>
                   <td></td>
                 </tr>
                 <tr>
                   <td>투자금</td>
                   <td class="invest_money_text"></td>
-                  <td></td>
-                  <td></td>
                   <td></td>
                   <td class="collect_money_text"></td>
                 </tr>
@@ -202,25 +197,19 @@
                   <td></td>
                   <td class="second_result"></td>
                   <td></td>
-                  <td></td>
-                  <td></td>
                 </tr>
                 <tr>
                   <td>이자수익</td>
                   <td></td>
                   <td class="year_revenue">0</td>
-                  <td class="year_revenue">0</td>
-                  <td class="year_revenue">0</td>
                   <td></td>
                 </tr>
                 <tr>
-                  <td class="schedule-total-label">총수익(3년간)</td>
-                  <td colspan="5" class="three_year_revenue schedule-total-value">0</td>
+                  <td class="schedule-total-label">총 수익(1년간)</td>
+                  <td colspan="3" class="one_year_revenue schedule-total-value">0</td>
                 </tr>
               </table>
             </div>
-
-            <input type="button" value="출력하기" id="print" onclick="window.print()" />
           </div>
         </div>
       </section>

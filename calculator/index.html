@@ -13,77 +13,214 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/preco/assets/main-BNFxL4f8.js"></script>
-    <link rel="stylesheet" crossorigin href="/preco/assets/style-Dujbm8nL.css">
+    <script type="module" crossorigin src="/preco/assets/main-DOCeWR0M.js"></script>
+    <link rel="stylesheet" crossorigin href="/preco/assets/style-CoRe065m.css">
   </head>
-  <body>
+  <body class="page-calculator">
     <div id="site-header"></div>
     <main>
-      <section class="page-hero">
+      <section class="calc-page">
         <div class="container">
-          <p class="crumb">HOME &gt; 환급액 계산기</p>
+          <p class="calc-crumb"><span>HOME &gt;</span> 환급액 계산기</p>
           <h1>환급액 계산기</h1>
-          <p>데이터를 입력해주세요.</p>
-        </div>
-      </section>
-      <section class="section">
-        <div class="container calc-layout">
-          <form class="card calc-form" id="calc-form">
-            <label>총수입금액(단위:원)<input name="income" data-comma inputmode="numeric" placeholder="100,000,000" /></label>
-            <label>투자금액(단위:원)<input name="invest" data-comma inputmode="numeric" placeholder="50,000,000" /></label>
-            <label>연수익률(단위:%)<input name="rate" inputmode="decimal" placeholder="4" /></label>
-            <button class="btn" type="submit">계산하기</button>
-          </form>
-          <ul class="note-list">
-            <li>소득공제 50% 한도를 계산합니다.</li>
-            <li>누진세율 구간을 적용한 절세액을 계산합니다.</li>
-            <li>환급액과 이자수익을 한 번에 계산합니다.</li>
-            <li>기간에 따른 총수익을 제공합니다.</li>
-            <li>계산 내역을 그대로 출력할 수 있습니다.</li>
-          </ul>
 
-          <div id="calc-result" hidden>
-            <div class="result-grid">
-              <div class="kpi">예상 소득세 환급액<b id="refund-kpi">0원</b><span id="cap-note"></span></div>
-              <div class="kpi">3년간 총수익<b id="three-total">0</b>원 · 원금대비 <span id="yield-rate">0%</span></div>
+          <div class="step-content-title">
+            <div class="step-content-title-dot"></div>
+            <p><span>데이터를 입력해주세요.</span></p>
+          </div>
+          <div class="m-table-wrap">
+            <table class="cal-table">
+              <tr>
+                <td>총수입금액(단위:원)</td>
+                <td><input type="text" id="all_money" placeholder="100,000,000" class="formcontrol" inputmode="numeric" /></td>
+              </tr>
+              <tr>
+                <td>투자금액(단위:원)</td>
+                <td><input type="text" id="invest_money" placeholder="50,000,000" class="formcontrol" inputmode="numeric" /></td>
+              </tr>
+              <tr>
+                <td>연수익률(단위:%)</td>
+                <td><input type="text" maxlength="10" id="return_rate" placeholder="4" class="formcontrol" inputmode="decimal" /></td>
+              </tr>
+            </table>
+          </div>
+
+          <button type="button" class="calculate-btn" id="calculate-btn">계산하기</button>
+
+          <div class="info-wrap">
+            <p><span>· 소득공제 50% 한도 계산합니다.</span></p>
+            <p><span>· 누진세율구간을 정확히 적용한 절세액을 계산합니다.</span></p>
+            <p><span>· 환급액과 배당수령금액을 한번에 계산 가능합니다.</span></p>
+            <p><span>· 기간에 따른 총수익을 제공합니다.</span></p>
+            <p><span>· 계산 내역 그대로 출력합니다.</span></p>
+          </div>
+
+          <div class="result-wrap" id="result-wrap" hidden>
+            <div class="step-content-title">
+              <div class="step-content-title-dot"></div>
+              <p><span>소득공제금액</span></p>
             </div>
-
-            <h2 style="margin-top:32px">소득공제금액</h2>
-            <div class="compare-wrap">
-              <table class="data-table">
-                <thead><tr><th>투자금</th><th>공제구간</th><th>적용</th><th>소득공제금액</th><th>합계</th></tr></thead>
-                <tbody>
-                  <tr><td rowspan="3" id="invest-label">-</td><td>100%</td><td id="band100-base">0</td><td id="band100">0</td><td rowspan="3" id="raw-deduction">0</td></tr>
-                  <tr><td>70%</td><td id="band70-base">0</td><td id="band70">0</td></tr>
-                  <tr><td>30%</td><td id="band30-base">0</td><td id="band30">0</td></tr>
-                </tbody>
+            <div class="m-table-wrap">
+              <table class="employee-table first-table">
+                <tr>
+                  <td>투자금</td>
+                  <td>공제구간</td>
+                  <td>적용</td>
+                  <td>소득공제금액</td>
+                  <td>합계</td>
+                </tr>
+                <tr>
+                  <td rowspan="3" class="invest_money">0</td>
+                  <td>100%</td>
+                  <td class="standard100">0</td>
+                  <td class="result100">0</td>
+                  <td class="first_result navy_result" rowspan="3">0</td>
+                </tr>
+                <tr>
+                  <td>70%</td>
+                  <td class="standard70">0</td>
+                  <td class="result70">0</td>
+                </tr>
+                <tr>
+                  <td>30%</td>
+                  <td class="standard30">0</td>
+                  <td class="result30">0</td>
+                </tr>
               </table>
             </div>
-            <p>적용 소득공제금액: <strong id="applied-deduction">0</strong>원</p>
 
-            <h2>소득세 환급액</h2>
-            <div class="compare-wrap">
-              <table class="data-table">
-                <thead><tr><th></th><th>투자 전</th><th>투자 후</th><th>환급액</th></tr></thead>
-                <tbody>
-                  <tr><td>과세표준</td><td id="income-before">0</td><td id="income-after">0</td><td id="refund">0</td></tr>
-                  <tr><td>납부세액</td><td id="tax-before">0</td><td id="tax-after">0</td><td></td></tr>
-                </tbody>
+            <div class="step-content-title">
+              <div class="step-content-title-dot"></div>
+              <p><span>소득세 환급액</span></p>
+            </div>
+            <div class="m-table-wrap">
+              <table class="employee-table first-table">
+                <tr>
+                  <td></td>
+                  <td>투자-전</td>
+                  <td>투자-후</td>
+                  <td>환급액</td>
+                </tr>
+                <tr>
+                  <td>과세표준</td>
+                  <td class="first_invest_before">0</td>
+                  <td class="first_invest_after">0</td>
+                  <td class="second_result navy_result" rowspan="2">0</td>
+                </tr>
+                <tr>
+                  <td>납부세액</td>
+                  <td class="second_invest_before">0</td>
+                  <td class="second_invest_after">0</td>
+                </tr>
               </table>
             </div>
 
-            <h2>투자자 이자수익</h2>
-            <div class="compare-wrap">
-              <table class="data-table">
-                <thead><tr><th></th><th>금액</th><th>기간(개월수)</th><th>총수익</th></tr></thead>
-                <tbody>
-                  <tr><td>월 이자수익</td><td id="month-interest">0</td><td>1</td><td id="month-interest-total">-</td></tr>
-                  <tr><td>1년간 이자수익</td><td id="year-interest">0</td><td>12</td><td>-</td></tr>
-                  <tr><td>3년간 이자수익</td><td id="three-interest">0</td><td>36</td><td>-</td></tr>
-                </tbody>
+            <div class="step-content-title">
+              <div class="step-content-title-dot"></div>
+              <p><span>투자자 이자수익</span></p>
+            </div>
+            <div class="m-table-wrap">
+              <table class="employee-table second-table">
+                <tr>
+                  <td></td>
+                  <td>금액</td>
+                  <td>기간(개월수)</td>
+                  <td>총수익</td>
+                </tr>
+                <tr>
+                  <td>월 배당수익</td>
+                  <td class="month_money">0</td>
+                  <td>1</td>
+                  <td class="month_money navy_result">0</td>
+                </tr>
+                <tr>
+                  <td>1년간 배당수익</td>
+                  <td class="month_money">0</td>
+                  <td>12</td>
+                  <td class="year_revenue navy_result">0</td>
+                </tr>
+                <tr>
+                  <td>3년간 배당수익</td>
+                  <td class="month_money">0</td>
+                  <td>36</td>
+                  <td class="final_revenue navy_result">0</td>
+                </tr>
               </table>
             </div>
-            <button class="btn" type="button" id="print-result">출력하기</button>
+
+            <div class="step-content-title">
+              <div class="step-content-title-dot"></div>
+              <p><span>총수익(3년간)</span></p>
+            </div>
+            <div class="m-table-wrap">
+              <table class="employee-table third-table">
+                <tr>
+                  <td>1</td>
+                  <td>환급액</td>
+                  <td class="second_result navy_result">0</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>이자수익</td>
+                  <td class="final_revenue navy_result">0</td>
+                </tr>
+                <tr>
+                  <td colspan="2">3년간 총수익</td>
+                  <td class="three_year_revenue navy_result">0</td>
+                </tr>
+                <tr>
+                  <td colspan="2">원금대비 수익률</td>
+                  <td class="final_rate navy_result">0</td>
+                </tr>
+              </table>
+            </div>
+
+            <div class="step-content-title">
+              <div class="step-content-title-dot"></div>
+              <p><span>스케줄 표</span></p>
+            </div>
+            <div class="m-table-wrap">
+              <table class="employee-table fifth-table">
+                <tr>
+                  <td></td>
+                  <td></td>
+                  <td>1차년도</td>
+                  <td>2차년도</td>
+                  <td>3차년도</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>투자금</td>
+                  <td class="invest_money_text"></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                  <td class="collect_money_text"></td>
+                </tr>
+                <tr>
+                  <td>환급액</td>
+                  <td></td>
+                  <td class="second_result"></td>
+                  <td></td>
+                  <td></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>이자수익</td>
+                  <td></td>
+                  <td class="year_revenue">0</td>
+                  <td class="year_revenue">0</td>
+                  <td class="year_revenue">0</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td class="schedule-total-label">총수익(3년간)</td>
+                  <td colspan="5" class="three_year_revenue schedule-total-value">0</td>
+                </tr>
+              </table>
+            </div>
+
+            <input type="button" value="출력하기" id="print" onclick="window.print()" />
           </div>
         </div>
       </section>

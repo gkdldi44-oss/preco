@@ -1,0 +1,45 @@
+(function(){const e=document.createElement("link").relList;if(e&&e.supports&&e.supports("modulepreload"))return;for(const a of document.querySelectorAll('link[rel="modulepreload"]'))s(a);new MutationObserver(a=>{for(const n of a)if(n.type==="childList")for(const c of n.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&s(c)}).observe(document,{childList:!0,subtree:!0});function o(a){const n={};return a.integrity&&(n.integrity=a.integrity),a.referrerPolicy&&(n.referrerPolicy=a.referrerPolicy),a.crossOrigin==="use-credentials"?n.credentials="include":a.crossOrigin==="anonymous"?n.credentials="omit":n.credentials="same-origin",n}function s(a){if(a.ep)return;a.ep=!0;const n=o(a);fetch(a.href,n)}})();const d={name:"프리코 (PRECO)",ceo:"한상준",bizNo:"868-86-00360",address:"서울 성동구 상원1길 26 (성수동1가, 서울숲A타워) 202",tel:"010-9592-1038",telHref:"tel:010-9592-1038",copyright:"COPYRIGHT ⓒ 프리코(PRECO) ALL RIGHTS RESERVED."},S="https://script.google.com/macros/s/AKfycbwL_FJpzzVAc29qf8XunTia0L2JtZX0xiWLxZ-U2xD-Mv7JV4CQBJ4gS2XrzFwtZqnD/exec",T=[{href:"/media/",label:"세법규정 및 미디어"},{href:"/16/",label:"벤처투자",children:[{href:"/use-cases/",label:"벤처투자 장점 및 활용사례"},{href:"/income-deduction/",label:"소득공제"},{href:"/method/",label:"투자방식"},{href:"/calculator/",label:"환급액 계산기"}]},{href:"/example/",label:"투자사례"}],h=[{upTo:14e6,rate:.066,label:"1,400만원 이하"},{upTo:5e7,rate:.165,label:"1,400만원 초과 ~ 5,000만원 이하"},{upTo:88e6,rate:.264,label:"5,000만원 초과 ~ 8,800만원 이하"},{upTo:15e7,rate:.385,label:"8,800만원 초과 ~ 1억 5천만원 이하"},{upTo:3e8,rate:.418,label:"1억 5천만원 초과 ~ 3억원 이하"},{upTo:5e8,rate:.44,label:"3억원 초과 ~ 5억원 이하"},{upTo:1e9,rate:.462,label:"5억원 초과 ~ 10억원 이하"},{upTo:1/0,rate:.495,label:"10억원 초과"}];function b(t){if(typeof t=="number")return Number.isFinite(t)?t:0;const e=String(t??"").replace(/[^\d.]/g,""),o=Number(e);return Number.isFinite(o)?o:0}function i(t){return Math.round(t).toLocaleString("ko-KR")}function A(t){const e=Math.max(0,t),o=Math.min(e,3e7),s=Math.min(Math.max(e-3e7,0),2e7),a=Math.max(e-5e7,0),n=s*.7,c=a*.3;return{invest:e,band100:o,band70Base:s,band30Base:a,band70:n,band30:c,rawDeduction:o+n+c}}function w(t){let e=Math.max(0,t),o=0,s=0;const a=[];for(const n of h){const c=n.upTo-o,r=Math.min(e,c);if(r>0){const l=r*n.rate;s+=l,a.push({...n,slice:r,amount:l}),e-=r}if(o=n.upTo,e<=0)break}return{tax:s,slices:a}}function _(t){const e=Math.max(0,t);for(const o of h)if(e<=o.upTo)return o.rate;return h[h.length-1].rate}function B({income:t,invest:e,rate:o}){const s=Math.max(0,t),a=Math.max(0,e),n=Math.max(0,o),c=A(a),r=s*.5,l=Math.min(c.rawDeduction,r),m=w(s),u=Math.max(0,s-l),p=w(u),v=Math.max(0,m.tax-p.tax),L=a*(n/100)/12,y=a*(n/100),$=y*3,x=v+$,M=a>0?x/a*100:0;return{totalIncome:s,investAmount:a,annualRate:n,deduction:c,cap:r,appliedDeduction:l,capped:c.rawDeduction>r,beforeTax:m.tax,afterTax:p.tax,afterBase:u,refund:v,monthlyInterest:L,yearlyInterest:y,threeYearInterest:$,threeYearTotal:x,yieldRate:M,marginalBefore:_(s),marginalAfter:_(u)}}const g="/preco/";function f(t){return!t||/^(https?:|tel:|mailto:|#)/.test(t)||t.startsWith(g)||t===g.slice(0,-1)?t:t.startsWith("/")?`${g}${t.slice(1)}`:t}const N=`
+<svg class="logo-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <path d="M18 46V18h16.5c7.2 0 12 4.1 12 10.4 0 6.4-4.8 10.5-12 10.5H26.8V46H18zm8.8-14.8h7.1c3.1 0 5-1.6 5-4.1s-1.9-4.1-5-4.1h-7.1v8.2z" fill="#131e6d"/>
+  <path d="M42 46l8-14h-7.2L36.6 46H42z" fill="#2138b9"/>
+</svg>`;function D(){const t=g.replace(/\/+$/,"");let e=window.location.pathname.replace(/\/index\.html$/,"").replace(/\/+$/,"")||"/";return t&&(e===t||e.startsWith(`${t}/`))&&(e=e.slice(t.length)||"/"),e.startsWith("/")?e:`/${e}`}function E(t){const e=D(),o=t.replace(/\/+$/,"")||"/";return o==="/"?e==="/":e===o||e.startsWith(`${o}/`)}function O(){const t=document.getElementById("site-header");if(!t)return;const e=T.map(n=>{if(n.children){const c=n.children.map(r=>`<a href="${f(r.href)}"${E(r.href)?' aria-current="page"':""}>${r.label}</a>`).join("");return`<div class="nav-drop"><button type="button" aria-haspopup="true">${n.label}</button><div class="nav-drop-menu">${c}</div></div>`}return`<a href="${f(n.href)}"${E(n.href)?' aria-current="page"':""}>${n.label}</a>`}).join(""),o=T.map(n=>{if(n.children){const c=n.children.map(r=>`<a href="${f(r.href)}">${r.label}</a>`).join("");return`<div class="group-label">${n.label}</div><div class="sub">${c}</div>`}return`<a href="${f(n.href)}">${n.label}</a>`}).join("");t.innerHTML=`
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="${f("/")}" aria-label="${d.name} 홈">
+          ${N}
+          <span class="logo-text"><strong>프리코</strong><span>PRECO</span></span>
+        </a>
+        <nav class="desktop-nav" aria-label="주요 메뉴">${e}</nav>
+        <a class="header-tel" href="${d.telHref}">${d.tel}</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="메뉴 열기"><span></span></button>
+      </div>
+    </header>
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="모바일 메뉴">
+      ${o}
+      <a href="${d.telHref}">전화 상담 ${d.tel}</a>
+    </nav>
+  `;const s=t.querySelector(".menu-toggle"),a=t.querySelector(".mobile-drawer");s==null||s.addEventListener("click",()=>{const n=a.classList.toggle("open");s.setAttribute("aria-expanded",String(n)),s.setAttribute("aria-label",n?"메뉴 닫기":"메뉴 열기")})}function R(){const t=document.getElementById("site-footer");t&&(t.innerHTML=`
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h2>${d.name}</h2>
+            <p>대표자명 ${d.ceo}</p>
+            <p>사업자등록번호 ${d.bizNo}</p>
+            <p>주소 ${d.address}</p>
+          </div>
+          <div>
+            <p>TEL. <a href="${d.telHref}">${d.tel}</a></p>
+            <p>벤처투자 소득공제 상담은 홈페이지 상담 신청 또는 전화로 접수됩니다.</p>
+          </div>
+        </div>
+        <p class="copyright">${d.copyright}</p>
+      </div>
+    </footer>
+    <div class="float-cta">
+      <a href="${d.telHref}">전화 ${d.tel}</a>
+      <a href="${f("/#consult-top")}">상담 신청</a>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  `)}function I(t){const e=document.getElementById("toast");e&&(e.textContent=t,e.classList.add("show"),window.setTimeout(()=>e.classList.remove("show"),3200))}function C(){document.querySelectorAll("[data-consult-form]").forEach(t=>{t.addEventListener("submit",async e=>{var l,m,u,p;e.preventDefault();const o=t.querySelector(".form-msg"),s=((l=t.querySelector("[name=name]"))==null?void 0:l.value.trim())||"",a=((m=t.querySelector("[name=region]"))==null?void 0:m.value.trim())||"",n=((u=t.querySelector("[name=phone]"))==null?void 0:u.value.trim())||"",c=(p=t.querySelector("[name=privacyAgreed]"))==null?void 0:p.checked;if(!s||!a||!n){o&&(o.textContent="이름, 지역, 연락처를 입력해 주세요.",o.className="form-msg err");return}if(!c){o&&(o.textContent="개인정보 수집 및 이용에 동의해 주세요.",o.className="form-msg err");return}const r=new FormData;r.append("submittedAt",new Date().toISOString()),r.append("source",t.dataset.source||"home"),r.append("name",s),r.append("region",a),r.append("phone",n),r.append("privacyAgreed","Y");try{await fetch(S,{method:"POST",mode:"no-cors",body:r}),t.reset(),o&&(o.textContent="신청이 접수되었습니다.",o.className="form-msg ok"),I("신청이 접수되었습니다.")}catch{o&&(o.textContent="접수 중 오류가 발생했습니다. 전화로 문의해 주세요.",o.className="form-msg err")}})})}function H(){var o;const t=document.getElementById("calc-form");if(!t)return;const e=(s,a)=>{const n=document.getElementById(s);n&&(n.textContent=a)};t.addEventListener("submit",s=>{s.preventDefault();const a=b(t.income.value),n=b(t.invest.value),c=b(t.rate.value);if(!a||!n){I("총수입금액과 투자금액을 입력해 주세요.");return}const r=B({income:a,invest:n,rate:c}),l=document.getElementById("calc-result");l&&(l.hidden=!1),e("invest-label",i(r.investAmount)),e("band100-base",i(r.deduction.band100)),e("band70-base",i(r.deduction.band70Base)),e("band30-base",i(r.deduction.band30Base)),e("band100",i(r.deduction.band100)),e("band70",i(r.deduction.band70)),e("band30",i(r.deduction.band30)),e("raw-deduction",i(r.deduction.rawDeduction)),e("applied-deduction",i(r.appliedDeduction)),e("income-before",i(r.totalIncome)),e("income-after",i(r.afterBase)),e("tax-before",i(r.beforeTax)),e("tax-after",i(r.afterTax)),e("refund",i(r.refund)),e("refund-kpi",`${i(r.refund)}원`),e("month-interest",i(r.monthlyInterest)),e("month-interest-total",i(r.monthlyInterest)),e("year-interest",i(r.yearlyInterest)),e("three-interest",i(r.threeYearInterest)),e("three-total",i(r.threeYearTotal)),e("yield-rate",`${r.yieldRate.toFixed(1)}%`),e("cap-note",r.capped?"종합소득금액의 50% 한도가 적용되었습니다.":"소득공제 한도 내에서 계산되었습니다."),l==null||l.scrollIntoView({behavior:"smooth",block:"start"})}),(o=document.getElementById("print-result"))==null||o.addEventListener("click",()=>window.print())}function P(){document.querySelectorAll("[data-comma]").forEach(t=>{t.addEventListener("input",()=>{const e=b(t.value);t.value=e?i(e):""})})}O();R();C();H();P();
